@@ -1,6 +1,7 @@
 import os
 import sys
 import re
+import time
 import json
 import urllib.parse
 import urllib.request
@@ -8,40 +9,38 @@ import xml.etree.ElementTree as ET
 
 WEBHOOK_URL = os.environ["DISCORD_WEBHOOK_URL"]
 STATE_FILE = "seen_ids.json"
-FEED_URL = "https://plazi.org"
 
-# URL base da pasta icons do seu repositório (montada em partes para evitar cortes)
+PLAZI_HOST = "https://tb.plazi.org"
+FEED_URL = PLAZI_HOST + "/GgServer/xml.rss.xml?taxonomicName.class=Insecta"
+GBIF_API_BASE = "https://api.gbif.org/v1/species/match"
+GBIF_WEB_BASE = "https://www.gbif.org/species/"
+DOI_BASE = "https://doi.org/"
 GITHUB_RAW_BASE = "https://raw.githubusercontent.com/cow-debug/speciesbot/main/icons"
 
-# Mapeamento de ícones e cores por Ordem
-# Quando subir um ícone novo na pasta icons/, troque "/default.png" pelo nome do arquivo (ex.: "/coleoptera.png")
 ORDER_STYLES = {
-    # --- Ordens principais com suas cores definidas ---
-    "coleoptera":    {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x00BFFF}, # Azul celeste
-    "lepidoptera":   {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0xFF8C00}, # Laranja
-    "orthoptera":    {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x32CD32}, # Verde grama
-    "odonata":       {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0xFF1493}, # Rosa choque
-    "diptera":       {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0xFFD700}, # Amarelo
-    "hemiptera":     {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x10B981}, # Verde esmeralda
-    "blattodea":     {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x8B4513}, # Marrom
-    "isoptera":      {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x8B4513}, # Marrom (Cupins)
-    "hymenoptera":   {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0xDC143C}, # Vermelho
-    "mantodea":      {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x9ACD32}, # Verde lima
-
-    # --- Ordens secundárias com descobertas frequentes (cores provisórias) ---
-    "trichoptera":   {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x4682B4}, # Azul aço
-    "neuroptera":    {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x20B2AA}, # Verde-água
-    "phasmatodea":   {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x6B8E23}, # Verde oliva
-    "ephemeroptera": {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x87CEFA}, # Azul claro
-    "plecoptera":    {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x5F9EA0}, # Azul cadete
-    "psocodea":      {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0xD2B48C}, # Bege/Canela
-    "thysanoptera":  {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0xDAA520}, # Dourado escuro
-    "mecoptera":     {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0xCD5C5C}, # Vermelho indiano
-    "megaloptera":   {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x708090}, # Cinza ardósia
-    "dermaptera":    {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0xA0522D}, # Sienna/Terra
+    "coleoptera":    {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x00BFFF},
+    "lepidoptera":   {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0xFF8C00},
+    "orthoptera":    {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x32CD32},
+    "odonata":       {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0xFF1493},
+    "diptera":       {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0xFFD700},
+    "hemiptera":     {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x10B981},
+    "blattodea":     {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x8B4513},
+    "isoptera":      {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x8B4513},
+    "hymenoptera":   {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0xDC143C},
+    "mantodea":      {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x9ACD32},
+    "trichoptera":   {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x4682B4},
+    "neuroptera":    {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x20B2AA},
+    "phasmatodea":   {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x6B8E23},
+    "ephemeroptera": {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x87CEFA},
+    "plecoptera":    {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x5F9EA0},
+    "psocodea":      {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0xD2B48C},
+    "thysanoptera":  {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0xDAA520},
+    "mecoptera":     {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0xCD5C5C},
+    "megaloptera":   {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x708090},
+    "dermaptera":    {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0xA0522D},
 }
 
-DEFAULT_STYLE = {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x95A5A6} # Cinza neutro para ordens raras
+DEFAULT_STYLE = {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x95A5A6}
 
 def load_seen():
     if os.path.exists(STATE_FILE):
@@ -54,7 +53,7 @@ def save_seen(seen_ids):
         json.dump(sorted(list(seen_ids))[-500:], f, indent=2)
 
 def fetch_url(url, timeout=25):
-    req = urllib.request.Request(url, headers={"User-Agent": "InsectsBot/2.3"})
+    req = urllib.request.Request(url, headers={"User-Agent": "InsectsBot/2.4"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read()
 
@@ -63,7 +62,6 @@ def clean_text(text):
         return ""
     text = re.sub(r"<[^>]+>", " ", text)
     return re.sub(r"\s+", " ", text).strip()
-
 def extract_plazi_details(treatment_link):
     details = {
         "order": "",
@@ -79,7 +77,7 @@ def extract_plazi_details(treatment_link):
         return details
 
     uuid = match.group(1)
-    xml_url = f"https://plazi.org{uuid}"
+    xml_url = f"{PLAZI_HOST}/GgServer/xml/{uuid}"
 
     try:
         xml_bytes = fetch_url(xml_url)
@@ -95,8 +93,8 @@ def extract_plazi_details(treatment_link):
         if journal:
             details["journal"] = journal[:150]
         if doi:
-            clean_doi = doi.replace("https://doi.org", "").replace("http://doi.org", "").strip()
-            details["doi_url"] = f"https://doi.org{clean_doi}"
+            clean_doi = re.sub(r"^https?://(dx\.)?doi\.org/", "", doi.strip())
+            details["doi_url"] = f"{DOI_BASE}{clean_doi}"
 
         tax_node = root.find(".//taxonomicName")
         if tax_node is not None:
@@ -135,11 +133,11 @@ def lookup_gbif(scientific_name):
         return ""
     try:
         query = urllib.parse.quote(clean_name)
-        url = f"https://gbif.org{query}&class=Insecta"
+        url = f"{GBIF_API_BASE}?name={query}&class=Insecta"
         data = json.loads(fetch_url(url, timeout=10).decode("utf-8"))
         usage_key = data.get("usageKey")
         if usage_key and data.get("matchType") in ("EXACT", "FUZZY"):
-            return f"https://gbif.org{usage_key}"
+            return f"{GBIF_WEB_BASE}{usage_key}"
     except Exception:
         pass
     return ""
@@ -187,7 +185,7 @@ def send_discord(title, treatment_link, fallback_desc, details, gbif_url=""):
         data=json.dumps(payload).encode("utf-8"),
         headers={
             "Content-Type": "application/json",
-            "User-Agent": "InsectsBot/2.3"
+            "User-Agent": "InsectsBot/2.4"
         }
     )
     urllib.request.urlopen(req)
@@ -199,16 +197,16 @@ def main():
             "taxonomy": "Coleoptera > Cerambycidae > Macrodontia exemploensis",
             "authors": "Silva & Souza (2026)",
             "journal": "Zootaxa",
-            "doi_url": "https://doi.org",
+            "doi_url": f"{DOI_BASE}10.11646/zootaxa.5000.1.1",
             "locality": "Brasil, Paraná, Maringá",
             "summary": "Espécie distinguida pela coloração elitral metálica e morfologia distinta da genitália masculina em comparação com congêneres neotropicais..."
         }
         send_discord(
             title="[TESTE] Macrodontia exemploensis Silva & Souza, 2026, sp. nov.",
-            treatment_link="https://plazi.org",
+            treatment_link=PLAZI_HOST,
             fallback_desc="",
             details=test_details,
-            gbif_url="https://gbif.org"
+            gbif_url=f"{GBIF_WEB_BASE}216"
         )
         print("Mensagem de teste enviada com sucesso!")
         return
@@ -229,3 +227,14 @@ def main():
                 new_items.append((guid, title, link, desc))
             seen.add(guid)
 
+    for guid, title, link, desc in reversed(new_items[:10]):
+        details = extract_plazi_details(link)
+        gbif_url = lookup_gbif(title)
+        send_discord(title, link, desc, details, gbif_url)
+        time.sleep(1.5)
+
+    save_seen(seen)
+    print(f"Verificação concluída. {len(new_items)} nova(s) espécie(s) enviada(s).")
+
+if __name__ == "__main__":
+    main()
