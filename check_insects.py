@@ -5,8 +5,6 @@ import time
 import json
 import urllib.parse
 import urllib.request
-import urllib.parse
-import urllib.request
 import urllib.error
 import xml.etree.ElementTree as ET
 
@@ -66,15 +64,15 @@ def clean_text(text):
     text = re.sub(r"<[^>]+>", " ", text)
     return re.sub(r"\s+", " ", text).strip()
 def extract_plazi_details(treatment_link):
-        details = {
-        "tax_class": "",
-        "order": "",
-        "taxonomy": "Não especificado",
-        "authors": "Não informado",
-        "journal": "Não informado",
-        "doi_url": "",
-        "locality": "Não informada",
-        "summary": ""
+    details = {
+    "tax_class": "",
+    "order": "",
+    "taxonomy": "Não especificado",
+    "authors": "Não informado",
+    "journal": "Não informado",
+    "doi_url": "",
+    "locality": "Não informada",
+    "summary": ""
     }
     match = re.search(r"([0-9A-Fa-f]{32}|[0-9A-Fa-f\-]{36})", treatment_link)
     if not match:
@@ -181,11 +179,6 @@ def send_discord(title, treatment_link, fallback_desc, details, gbif_url=""):
         "footer": {"text": "Fonte: Plazi TreatmentBank & GBIF"}
     }
 
-    payload = {
-        "username": "Insects Bot",
-        "embeds": [embed]
-    }
-
         payload = {
         "username": "Insects Bot",
         "embeds": [embed]
@@ -235,7 +228,7 @@ def main():
     xml_data = fetch_url(FEED_URL, timeout=30)
     root = ET.fromstring(xml_data)
 
-        new_items = []
+    new_items = []
     for item in root.findall("./channel/item"):
         guid = item.findtext("guid") or item.findtext("link")
         title = item.findtext("title") or "Novo registro em Insecta"
@@ -250,7 +243,7 @@ def main():
 
     # Envia da mais antiga para a mais nova (até 30 por execução)
     batch = list(reversed(new_items))[:30]
-        for guid, title, link, desc in batch:
+    for guid, title, link, desc in batch:
         details = extract_plazi_details(link)
 
         # Trava: ignora fungos, plantas ou outros grupos que vierem de carona no artigo
