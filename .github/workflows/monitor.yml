@@ -1,0 +1,43 @@
+name: Monitor de Novas Espécies de Insetos
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      modo_teste:
+        description: "Enviar mensagem de teste para o Discord?"
+        required: true
+        default: "false"
+        type: boolean
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Executar verificador
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          if [ "${{ inputs.modo_teste }}" = "true" ]; then
+            python check_insects.py --test
+          else
+            python check_insects.py
+          fi
+
+      - name: Salvar histórico de IDs vistos
+        if: inputs.modo_teste != true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add seen_ids.json
+          git diff --staged --quiet || git commit -m "Atualiza registros vistos"
+          git push
