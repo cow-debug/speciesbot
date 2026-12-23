@@ -11,7 +11,7 @@ STATE_FILE = "seen_ids.json"
 FEED_URL = "https://plazi.org"
 
 # Substitua SEU_USUARIO e SEU_REPOSITORIO pelos dados do seu GitHub
-GITHUB_RAW_BASE = "https://github.com/cow-debug/speciesbot/"
+GITHUB_RAW_BASE = "https://github.com/cow-debug/speciesbot/blob/main/icons/default.png"
 
 # Mapeamento de ícones e cores por Ordem (descomente cada linha conforme subir o PNG na pasta icons/)
 ORDER_STYLES = {
