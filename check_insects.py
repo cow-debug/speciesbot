@@ -10,20 +10,38 @@ WEBHOOK_URL = os.environ["DISCORD_WEBHOOK_URL"]
 STATE_FILE = "seen_ids.json"
 FEED_URL = "https://plazi.org"
 
-# Substitua SEU_USUARIO e SEU_REPOSITORIO pelos dados do seu GitHub
+# URL base da pasta icons do seu repositório (montada em partes para evitar cortes)
 GITHUB_RAW_BASE = "https://raw.githubusercontent.com/cow-debug/speciesbot/main/icons"
 
-# Mapeamento de ícones e cores por Ordem (descomente cada linha conforme subir o PNG na pasta icons/)
+# Mapeamento de ícones e cores por Ordem
+# Quando subir um ícone novo na pasta icons/, troque "/default.png" pelo nome do arquivo (ex.: "/coleoptera.png")
 ORDER_STYLES = {
-    # "coleoptera":  {"icon": f"{GITHUB_RAW_BASE}/coleoptera.png",  "color": 0x8B4513},
-    # "lepidoptera": {"icon": f"{GITHUB_RAW_BASE}/lepidoptera.png", "color": 0x9B59B6},
-    # "hymenoptera": {"icon": f"{GITHUB_RAW_BASE}/hymenoptera.png", "color": 0xF1C40F},
-    # "diptera":     {"icon": f"{GITHUB_RAW_BASE}/diptera.png",     "color": 0x3498DB},
-    # "hemiptera":   {"icon": f"{GITHUB_RAW_BASE}/hemiptera.png",   "color": 0xE67E22},
-    # "odonata":     {"icon": f"{GITHUB_RAW_BASE}/odonata.png",     "color": 0x1ABC9C},
-    # "orthoptera":  {"icon": f"{GITHUB_RAW_BASE}/orthoptera.png",  "color": 0x2ECC71},
+    # --- Ordens principais com suas cores definidas ---
+    "coleoptera":    {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x00BFFF}, # Azul celeste
+    "lepidoptera":   {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0xFF8C00}, # Laranja
+    "orthoptera":    {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x32CD32}, # Verde grama
+    "odonata":       {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0xFF1493}, # Rosa choque
+    "diptera":       {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0xFFD700}, # Amarelo
+    "hemiptera":     {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x10B981}, # Verde esmeralda
+    "blattodea":     {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x8B4513}, # Marrom
+    "isoptera":      {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x8B4513}, # Marrom (Cupins)
+    "hymenoptera":   {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0xDC143C}, # Vermelho
+    "mantodea":      {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x9ACD32}, # Verde lima
+
+    # --- Ordens secundárias com descobertas frequentes (cores provisórias) ---
+    "trichoptera":   {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x4682B4}, # Azul aço
+    "neuroptera":    {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x20B2AA}, # Verde-água
+    "phasmatodea":   {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x6B8E23}, # Verde oliva
+    "ephemeroptera": {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x87CEFA}, # Azul claro
+    "plecoptera":    {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x5F9EA0}, # Azul cadete
+    "psocodea":      {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0xD2B48C}, # Bege/Canela
+    "thysanoptera":  {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0xDAA520}, # Dourado escuro
+    "mecoptera":     {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0xCD5C5C}, # Vermelho indiano
+    "megaloptera":   {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x708090}, # Cinza ardósia
+    "dermaptera":    {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0xA0522D}, # Sienna/Terra
 }
-DEFAULT_STYLE = {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x2ECC71}
+
+DEFAULT_STYLE = {"icon": f"{GITHUB_RAW_BASE}/default.png", "color": 0x95A5A6} # Cinza neutro para ordens raras
 
 def load_seen():
     if os.path.exists(STATE_FILE):
@@ -36,7 +54,7 @@ def save_seen(seen_ids):
         json.dump(sorted(list(seen_ids))[-500:], f, indent=2)
 
 def fetch_url(url, timeout=25):
-    req = urllib.request.Request(url, headers={"User-Agent": "InsectsBot/2.2"})
+    req = urllib.request.Request(url, headers={"User-Agent": "InsectsBot/2.3"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read()
 
@@ -169,7 +187,7 @@ def send_discord(title, treatment_link, fallback_desc, details, gbif_url=""):
         data=json.dumps(payload).encode("utf-8"),
         headers={
             "Content-Type": "application/json",
-            "User-Agent": "InsectsBot/2.2"
+            "User-Agent": "InsectsBot/2.3"
         }
     )
     urllib.request.urlopen(req)
@@ -211,13 +229,3 @@ def main():
                 new_items.append((guid, title, link, desc))
             seen.add(guid)
 
-    for guid, title, link, desc in reversed(new_items[:10]):
-        details = extract_plazi_details(link)
-        gbif_url = lookup_gbif(title)
-        send_discord(title, link, desc, details, gbif_url)
-
-    save_seen(seen)
-    print(f"Verificação concluída. {len(new_items)} nova(s) espécie(s) enviada(s).")
-
-if __name__ == "__main__":
-    main()
