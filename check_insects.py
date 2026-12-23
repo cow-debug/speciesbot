@@ -5,6 +5,9 @@ import time
 import json
 import urllib.parse
 import urllib.request
+import urllib.parse
+import urllib.request
+import urllib.error
 import xml.etree.ElementTree as ET
 
 WEBHOOK_URL = os.environ["DISCORD_WEBHOOK_URL"]
@@ -180,15 +183,29 @@ def send_discord(title, treatment_link, fallback_desc, details, gbif_url=""):
         "embeds": [embed]
     }
 
-    req = urllib.request.Request(
-        WEBHOOK_URL,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Content-Type": "application/json",
-            "User-Agent": "InsectsBot/2.4"
-        }
-    )
-    urllib.request.urlopen(req)
+        payload = {
+        "username": "Insects Bot",
+        "embeds": [embed]
+    }
+
+    # ⬇️ SUBSTITUA DAQUI PARA BAIXO (até antes do "def main():")
+    data_bytes = json.dumps(payload).encode("utf-8")
+    headers = {
+        "Content-Type": "application/json",
+        "User-Agent": "InsectsBot/2.5"
+    }
+
+    for _ in range(3):
+        try:
+            req = urllib.request.Request(WEBHOOK_URL, data=data_bytes, headers=headers)
+            urllib.request.urlopen(req)
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                retry_after = float(e.headers.get("Retry-After", 5))
+                time.sleep(retry_after + 0.5)
+            else:
+                raise
 
 def main():
     if "--test" in sys.argv:
@@ -215,7 +232,7 @@ def main():
     xml_data = fetch_url(FEED_URL, timeout=30)
     root = ET.fromstring(xml_data)
 
-    new_items = []
+        new_items = []
     for item in root.findall("./channel/item"):
         guid = item.findtext("guid") or item.findtext("link")
         title = item.findtext("title") or "Novo registro em Insecta"
@@ -225,13 +242,17 @@ def main():
         if guid and guid not in seen:
             if "sp. nov" in title.lower() or "sp. nov" in desc.lower() or "new species" in desc.lower():
                 new_items.append((guid, title, link, desc))
-            seen.add(guid)
+            else:
+                seen.add(guid) # Ignora revisões que não são espécies novas
 
-    for guid, title, link, desc in reversed(new_items[:10]):
+    # Envia da mais antiga para a mais nova (até 30 por execução)
+    batch = list(reversed(new_items))[:30]
+    for guid, title, link, desc in batch:
         details = extract_plazi_details(link)
         gbif_url = lookup_gbif(title)
         send_discord(title, link, desc, details, gbif_url)
-        time.sleep(1.5)
+        seen.add(guid) # Só marca como vista depois de enviar
+        time.sleep(2.0)
 
     save_seen(seen)
     print(f"Verificação concluída. {len(new_items)} nova(s) espécie(s) enviada(s).")
