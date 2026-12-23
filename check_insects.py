@@ -66,7 +66,8 @@ def clean_text(text):
     text = re.sub(r"<[^>]+>", " ", text)
     return re.sub(r"\s+", " ", text).strip()
 def extract_plazi_details(treatment_link):
-    details = {
+        details = {
+        "tax_class": "",
         "order": "",
         "taxonomy": "Não especificado",
         "authors": "Não informado",
@@ -101,10 +102,12 @@ def extract_plazi_details(treatment_link):
 
         tax_node = root.find(".//taxonomicName")
         if tax_node is not None:
+            tax_class = tax_node.attrib.get("class", "")
             order = tax_node.attrib.get("order", "")
             family = tax_node.attrib.get("family", "")
             genus = tax_node.attrib.get("genus", "")
             species = tax_node.attrib.get("species", "")
+            details["tax_class"] = tax_class
             details["order"] = order
             parts = [p for p in [order, family, f"{genus} {species}".strip()] if p]
             if parts:
@@ -247,11 +250,21 @@ def main():
 
     # Envia da mais antiga para a mais nova (até 30 por execução)
     batch = list(reversed(new_items))[:30]
-    for guid, title, link, desc in batch:
+        for guid, title, link, desc in batch:
         details = extract_plazi_details(link)
+
+        # Trava: ignora fungos, plantas ou outros grupos que vierem de carona no artigo
+        tax_class = details.get("tax_class", "").strip().lower()
+        order = details.get("order", "").strip().lower()
+        is_insect = (tax_class == "insecta") or (order in ORDER_STYLES)
+
+        if not is_insect:
+            seen.add(guid)
+            continue
+
         gbif_url = lookup_gbif(title)
         send_discord(title, link, desc, details, gbif_url)
-        seen.add(guid) # Só marca como vista depois de enviar
+        seen.add(guid)
         time.sleep(2.0)
 
     save_seen(seen)
