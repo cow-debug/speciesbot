@@ -179,7 +179,7 @@ def send_discord(title, treatment_link, fallback_desc, details, gbif_url=""):
         "footer": {"text": "Fonte: Plazi TreatmentBank & GBIF"}
     }
 
-        payload = {
+    payload = {
         "username": "Insects Bot",
         "embeds": [embed]
     }
