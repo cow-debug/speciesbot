@@ -51,7 +51,7 @@ def load_seen():
 
 def save_seen(seen_ids):
     with open(STATE_FILE, "w", encoding="utf-8") as f:
-        json.dump(sorted(list(seen_ids))[-500:], f, indent=2)
+        json.dump(sorted(list(seen_ids))[-5000:], f, indent=2)
 
 def fetch_url(url, timeout=25):
     req = urllib.request.Request(url, headers={"User-Agent": "InsectsBot/2.4"})
@@ -59,6 +59,19 @@ def fetch_url(url, timeout=25):
         return resp.read()
 
 def clean_text(text):
+    if not text:
+        return ""
+    text = re.sub(r"<[^>]+>", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+def normalize_taxon_key(title):
+    name = re.sub(r"\(.*?\)|sp\. nov\.|nov\. sp\.|,.*", "", title, flags=re.IGNORECASE)
+    name = re.sub(r"[^a-zA-Z\s\-]", "", name).strip().lower()
+    parts = name.split()
+    if len(parts) >= 2:
+        return f"taxon:{parts[0]}_{parts[1]}"
+    return ""
+    
     if not text:
         return ""
     text = re.sub(r"<[^>]+>", " ", text)
@@ -229,24 +242,30 @@ def main():
     root = ET.fromstring(xml_data)
 
     new_items = []
+    batch_keys = set()
     for item in root.findall("./channel/item"):
         guid = item.findtext("guid") or item.findtext("link")
         title = item.findtext("title") or "Novo registro em Insecta"
         link = item.findtext("link") or ""
         desc = item.findtext("description") or ""
+        taxon_key = normalize_taxon_key(title)
 
         if guid and guid not in seen:
-            if "sp. nov" in title.lower() or "sp. nov" in desc.lower() or "new species" in desc.lower():
-                new_items.append((guid, title, link, desc))
-            else:
-                seen.add(guid) # Ignora revisões que não são espécies novas
+            if taxon_key and (taxon_key in seen or taxon_key in batch_keys):
+                seen.add(guid)
+                continue
 
-    # Envia da mais antiga para a mais nova (até 30 por execução)
+            if "sp. nov" in title.lower() or "sp. nov" in desc.lower() or "new species" in desc.lower():
+                new_items.append((guid, title, link, desc, taxon_key))
+                if taxon_key:
+                    batch_keys.add(taxon_key)
+            else:
+                seen.add(guid)
+
     batch = list(reversed(new_items))[:30]
-    for guid, title, link, desc in batch:
+    for guid, title, link, desc, taxon_key in batch:
         details = extract_plazi_details(link)
 
-        # Trava: ignora fungos, plantas ou outros grupos que vierem de carona no artigo
         tax_class = details.get("tax_class", "").strip().lower()
         order = details.get("order", "").strip().lower()
         is_insect = (tax_class == "insecta") or (order in ORDER_STYLES)
@@ -258,8 +277,10 @@ def main():
         gbif_url = lookup_gbif(title)
         send_discord(title, link, desc, details, gbif_url)
         seen.add(guid)
+        if taxon_key:
+            seen.add(taxon_key)
         time.sleep(2.0)
-
+        
     save_seen(seen)
     print(f"Verificação concluída. {len(new_items)} nova(s) espécie(s) enviada(s).")
 
