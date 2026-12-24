@@ -1,6 +1,4 @@
 [
-  "FD25E556FFDFFFD5A8D9F9360D48F8A0.xml",
-  "FD25E556FFDFFFD5A8D9FAAD0821F9BD.xml",
   "FD266B63C250475BFF13F8DDFD30FA91.xml",
   "FD26946B9C2FB0FEB9B13A79F53B1656.xml",
   "FD26C99985D521A87E4577815C2439E4.xml",
@@ -4983,6 +4981,8 @@
   "taxon:depressaria_schaidurovi",
   "taxon:depressaria_sibirella",
   "taxon:depressariidae_meyrick",
+  "taxon:euagathis_breviantennata",
+  "taxon:euagathis_setosimaculata",
   "taxon:exaeretia_allisella",
   "taxon:exaeretia_lepidella",
   "taxon:exaeretia_mongolicella",
