@@ -1,6 +1,4 @@
 [
-  "FD273308925B503B888C2ED80B7AF5F6.xml",
-  "FD2787A09F64B861FF68FE0EFDE9F9B4.xml",
   "FD27CBE60766CEFFE0110FF4E9CE2F3E.xml",
   "FD27FD975D6C5EA1B67551732D14FAD9.xml",
   "FD283EBFBE995044E72E8F292D859B4B.xml",
@@ -4968,6 +4966,7 @@
   "taxon:anthomyza_robusta",
   "taxon:armostus_nigricans",
   "taxon:armostus_ohyamatensis",
+  "taxon:cladobethylus_insularis",
   "taxon:coelostoma_bhutanicum",
   "taxon:coelostoma_vitalisi",
   "taxon:depressaria_absynthiella",
@@ -4985,6 +4984,7 @@
   "taxon:exaeretia_allisella",
   "taxon:exaeretia_lepidella",
   "taxon:exaeretia_mongolicella",
+  "taxon:exova_tunana",
   "taxon:horismenus_liturgusae",
   "taxon:levipalpus_hepatariella",
   "taxon:macrelmis_moesta",
