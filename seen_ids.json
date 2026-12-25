@@ -1,6 +1,4 @@
 [
-  "FD283EBFBE995044E72E8F292D859B4B.xml",
-  "FD28ECE69A4DEDA91CF88E9FC6C0D74F.xml",
   "FD293A13A53E52008B84AB5E96990B1F.xml",
   "FD296BC789644C52AEE78AAEB564D929.xml",
   "FD29851E63CF54EDB2463D2056B7E924.xml",
@@ -4965,6 +4963,7 @@
   "taxon:armostus_nigricans",
   "taxon:armostus_ohyamatensis",
   "taxon:asecodes_lineophagum",
+  "taxon:asecodes_lucens",
   "taxon:asecodes_parviclava",
   "taxon:cladobethylus_insularis",
   "taxon:coelostoma_bhutanicum",
@@ -4998,5 +4997,6 @@
   "taxon:sesamia_luyaensis",
   "taxon:sesamia_natalensis",
   "taxon:sesamia_nonagrioides",
-  "taxon:sesamia_typhae"
+  "taxon:sesamia_typhae",
+  "taxon:triclistus_foerster"
 ]
