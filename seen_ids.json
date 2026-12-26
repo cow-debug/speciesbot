@@ -1,6 +1,4 @@
 [
-  "FD29851E63CF54EDB2463D2056B7E924.xml",
-  "FD29D2C4399A5F9FA4524BB30DB9E0D7.xml",
   "FD2A20F67160B6E977DC76887788800E.xml",
   "FD2A8ABCDAEF58C491724C1917D45F1A.xml",
   "FD2B8780FFAAF210FF53CAC2FDB37CEA.xml",
@@ -4976,6 +4974,7 @@
   "taxon:depressaria_sibirella",
   "taxon:depressariidae_meyrick",
   "taxon:discoelius_emeishanensus",
+  "taxon:discoelius_nigriclypeus",
   "taxon:euagathis_breviantennata",
   "taxon:euagathis_pallitarsis",
   "taxon:euagathis_setosimaculata",
@@ -4988,6 +4987,7 @@
   "taxon:macrelmis_moesta",
   "taxon:macrelmis_shoemakei",
   "taxon:macrelmis_texana",
+  "taxon:paratrechina_zanjensis",
   "taxon:prometopia_hirta",
   "taxon:prometopia_intermedia",
   "taxon:sesamia_capensis",
