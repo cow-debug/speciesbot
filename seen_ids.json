@@ -1,6 +1,4 @@
 [
-  "FD2A20F67160B6E977DC76887788800E.xml",
-  "FD2A8ABCDAEF58C491724C1917D45F1A.xml",
   "FD2B8780FFAAF210FF53CAC2FDB37CEA.xml",
   "FD2C1BA36D5494FBDCCED5222117E82D.xml",
   "FD2C581AC591559D8B632629EDC11EE3.xml",
@@ -4998,5 +4996,7 @@
   "taxon:sesamia_nonagrioides",
   "taxon:sesamia_typhae",
   "taxon:triclistus_foerster",
-  "taxon:triclistus_strobilius"
+  "taxon:triclistus_strobilius",
+  "taxon:trigonalys_erythrocephala",
+  "taxon:trigonalys_melanoleuca"
 ]
