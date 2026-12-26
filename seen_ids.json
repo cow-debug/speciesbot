@@ -1,6 +1,4 @@
 [
-  "FD293A13A53E52008B84AB5E96990B1F.xml",
-  "FD296BC789644C52AEE78AAEB564D929.xml",
   "FD29851E63CF54EDB2463D2056B7E924.xml",
   "FD29D2C4399A5F9FA4524BB30DB9E0D7.xml",
   "FD2A20F67160B6E977DC76887788800E.xml",
@@ -4977,6 +4975,7 @@
   "taxon:depressaria_schaidurovi",
   "taxon:depressaria_sibirella",
   "taxon:depressariidae_meyrick",
+  "taxon:discoelius_emeishanensus",
   "taxon:euagathis_breviantennata",
   "taxon:euagathis_pallitarsis",
   "taxon:euagathis_setosimaculata",
@@ -4998,5 +4997,6 @@
   "taxon:sesamia_natalensis",
   "taxon:sesamia_nonagrioides",
   "taxon:sesamia_typhae",
-  "taxon:triclistus_foerster"
+  "taxon:triclistus_foerster",
+  "taxon:triclistus_strobilius"
 ]
