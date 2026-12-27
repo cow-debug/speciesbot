@@ -1,6 +1,4 @@
 [
-  "FD2C87A19F165617FF17FF71FE8DFF1B.xml",
-  "FD2CC47023C283002A11790A165A56FF.xml",
   "FD2CEE13A9330D6CA46F41C92E2FA229.xml",
   "FD2D5C157817ABC5A6EEFD85352032C0.xml",
   "FD2D8785FF8AFFA4FCE0C05EFC9BF97A.xml",
@@ -4958,7 +4956,9 @@
   "taxon:cladobethylus_insularis",
   "taxon:coelostoma_bhutanicum",
   "taxon:coelostoma_vitalisi",
+  "taxon:colastomion_cheesmanae",
   "taxon:colastomion_gregarius",
+  "taxon:colastomion_maclayi",
   "taxon:colastomion_madangensis",
   "taxon:colastomion_wanang",
   "taxon:depressaria_absynthiella",
