@@ -1,6 +1,4 @@
 [
-  "FD2B8780FFAAF210FF53CAC2FDB37CEA.xml",
-  "FD2C1BA36D5494FBDCCED5222117E82D.xml",
   "FD2C581AC591559D8B632629EDC11EE3.xml",
   "FD2C780E838008F528AC17F999474E69.xml",
   "FD2C87A19F165617FF17FF71FE8DFF1B.xml",
@@ -4962,6 +4960,7 @@
   "taxon:cladobethylus_insularis",
   "taxon:coelostoma_bhutanicum",
   "taxon:coelostoma_vitalisi",
+  "taxon:colastomion_madangensis",
   "taxon:depressaria_absynthiella",
   "taxon:depressaria_artemisiae",
   "taxon:depressaria_atrostrigella",
@@ -4998,5 +4997,6 @@
   "taxon:triclistus_foerster",
   "taxon:triclistus_strobilius",
   "taxon:trigonalys_erythrocephala",
+  "taxon:trigonalys_gotica",
   "taxon:trigonalys_melanoleuca"
 ]
