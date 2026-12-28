@@ -1,6 +1,4 @@
 [
-  "FD2D8785FF8AFFA4FCE0C05EFC9BF97A.xml",
-  "FD2D885AA19317D4AB5A7972483E3A9D.xml",
   "FD2DD8659F0E5733F712520F4DC23FE7.xml",
   "FD2E08A6F59756BDB40C34C880229FCE.xml",
   "FD2E5AF34A84EA87E1518C5CED7EB72C.xml",
@@ -4959,7 +4957,9 @@
   "taxon:colastomion_gregarius",
   "taxon:colastomion_maclayi",
   "taxon:colastomion_madangensis",
+  "taxon:colastomion_masalaii",
   "taxon:colastomion_parotiphagus",
+  "taxon:colastomion_pukpuk",
   "taxon:colastomion_wanang",
   "taxon:depressaria_absynthiella",
   "taxon:depressaria_artemisiae",
