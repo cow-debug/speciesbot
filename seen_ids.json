@@ -1,6 +1,4 @@
 [
-  "FD2E5AF34A84EA87E1518C5CED7EB72C.xml",
-  "FD2E6B4DA4A3A6B6B64E38F16A00859B.xml",
   "FD2E87CAFFB8FF9FC5187D8EBBFBFCDD.xml",
   "FD2EA54CFFCC273CFF2AFA06FCAE712D.xml",
   "FD2EA54CFFCC273FFF2AFAE8FEF67588.xml",
@@ -4982,6 +4980,8 @@
   "taxon:macrelmis_moesta",
   "taxon:macrelmis_shoemakei",
   "taxon:macrelmis_texana",
+  "taxon:notiospathius_araguae",
+  "taxon:notiospathius_curvilineatus",
   "taxon:notiospathius_estradae",
   "taxon:notiospathius_larensis",
   "taxon:paratrechina_zanjensis",
