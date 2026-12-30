@@ -1,6 +1,4 @@
 [
-  "FD2EA54CFFCC273FFF2AFAE8FEF67588.xml",
-  "FD2EA54CFFCC273FFF2AFBE0FE617522.xml",
   "FD2EA54CFFCC273FFF2AFC98FCAB742B.xml",
   "FD2EA54CFFCE273DFF2AFC2BFB95744B.xml",
   "FD2EA54CFFCE273DFF2AFD03FCAB73E6.xml",
@@ -4943,6 +4941,7 @@
   "taxon:asecodes_lineophagum",
   "taxon:asecodes_lucens",
   "taxon:asecodes_parviclava",
+  "taxon:camptothlipsis_lingualongis",
   "taxon:cladobethylus_insularis",
   "taxon:coelostoma_bhutanicum",
   "taxon:coelostoma_vitalisi",
@@ -4979,6 +4978,7 @@
   "taxon:macrelmis_shoemakei",
   "taxon:macrelmis_texana",
   "taxon:notiospathius_araguae",
+  "taxon:notiospathius_bolivari",
   "taxon:notiospathius_curvilineatus",
   "taxon:notiospathius_dantei",
   "taxon:notiospathius_estradae",
