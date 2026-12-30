@@ -1,6 +1,4 @@
 [
-  "FD2E87CAFFB8FF9FC5187D8EBBFBFCDD.xml",
-  "FD2EA54CFFCC273CFF2AFA06FCAE712D.xml",
   "FD2EA54CFFCC273FFF2AFAE8FEF67588.xml",
   "FD2EA54CFFCC273FFF2AFBE0FE617522.xml",
   "FD2EA54CFFCC273FFF2AFC98FCAB742B.xml",
@@ -4982,8 +4980,10 @@
   "taxon:macrelmis_texana",
   "taxon:notiospathius_araguae",
   "taxon:notiospathius_curvilineatus",
+  "taxon:notiospathius_dantei",
   "taxon:notiospathius_estradae",
   "taxon:notiospathius_larensis",
+  "taxon:notiospathius_venezuelae",
   "taxon:paratrechina_zanjensis",
   "taxon:prometopia_hirta",
   "taxon:prometopia_intermedia",
