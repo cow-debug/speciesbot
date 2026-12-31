@@ -1,6 +1,4 @@
 [
-  "FD2EA54CFFCC273FFF2AFC98FCAB742B.xml",
-  "FD2EA54CFFCE273DFF2AFC2BFB95744B.xml",
   "FD2EA54CFFCE273DFF2AFD03FCAB73E6.xml",
   "FD2EA54CFFCE273DFF2AFE24FCAC72F9.xml",
   "FD2EA54CFFCE273DFF2AFEEFFCAC71D3.xml",
@@ -4941,7 +4939,9 @@
   "taxon:asecodes_lineophagum",
   "taxon:asecodes_lucens",
   "taxon:asecodes_parviclava",
+  "taxon:camptothlipsis_aagota",
   "taxon:camptothlipsis_lingualongis",
+  "taxon:camptothlipsis_tucker",
   "taxon:cladobethylus_insularis",
   "taxon:coelostoma_bhutanicum",
   "taxon:coelostoma_vitalisi",
