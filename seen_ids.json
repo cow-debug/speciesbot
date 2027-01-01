@@ -1,6 +1,4 @@
 [
-  "FD2EA54CFFCF273CFF2AFAD7FC1D75BF.xml",
-  "FD2EA54CFFCF273CFF2AFB84FCA474C6.xml",
   "FD2EA54CFFCF273CFF2AFC6FFD697406.xml",
   "FD2EA54CFFCF273CFF2AFCF6FBC073A2.xml",
   "FD2EA54CFFCF273CFF2AFD5AFEF67339.xml",
@@ -4932,6 +4930,7 @@
   "taxon:anthomyza_caesarea",
   "taxon:anthomyza_elongata",
   "taxon:anthomyza_robusta",
+  "taxon:aphelinus_coreae",
   "taxon:armostus_nigricans",
   "taxon:armostus_ohyamatensis",
   "taxon:asecodes_lineophagum",
@@ -4984,6 +4983,7 @@
   "taxon:notiospathius_larensis",
   "taxon:notiospathius_venezuelae",
   "taxon:pambolus_albospina",
+  "taxon:pambolus_rastafari",
   "taxon:paratrechina_zanjensis",
   "taxon:prometopia_hirta",
   "taxon:prometopia_intermedia",
