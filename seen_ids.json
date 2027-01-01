@@ -1,6 +1,4 @@
 [
-  "FD2EA54CFFCF273CFF2AFC6FFD697406.xml",
-  "FD2EA54CFFCF273CFF2AFCF6FBC073A2.xml",
   "FD2EA54CFFCF273CFF2AFD5AFEF67339.xml",
   "FD2EA54CFFCF273CFF2AFE3EFEF67255.xml",
   "FD2EA54CFFCF273CFF2AFEE1FEF671F1.xml",
@@ -4931,6 +4929,8 @@
   "taxon:anthomyza_elongata",
   "taxon:anthomyza_robusta",
   "taxon:aphelinus_coreae",
+  "taxon:aphelinus_glycinis",
+  "taxon:aphelinus_rhamni",
   "taxon:armostus_nigricans",
   "taxon:armostus_ohyamatensis",
   "taxon:asecodes_lineophagum",
