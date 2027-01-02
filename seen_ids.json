@@ -1,6 +1,4 @@
 [
-  "FD2EA54CFFCF273CFF2AFD5AFEF67339.xml",
-  "FD2EA54CFFCF273CFF2AFE3EFEF67255.xml",
   "FD2EA54CFFCF273CFF2AFEE1FEF671F1.xml",
   "FD2EA54CFFCF273DFF2AFA6CFCBC712D.xml",
   "FD2EC03F9E2E450E40C4A2F55EB20C8C.xml",
@@ -4982,6 +4980,8 @@
   "taxon:notiospathius_estradae",
   "taxon:notiospathius_larensis",
   "taxon:notiospathius_venezuelae",
+  "taxon:orientopius_europaeus",
+  "taxon:orientopius_fischer",
   "taxon:pambolus_albospina",
   "taxon:pambolus_rastafari",
   "taxon:paratrechina_zanjensis",
